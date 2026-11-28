@@ -180,8 +180,8 @@ export function createRenderer(canvas) {
   }
 
   function paintTitle(state, dim) {
-    paintText('Lullock', 640, 108, `64px ${FONT_TITLE}`, PALETTE.text, 0.95);
-    paintText('a slow puzzle for switching off', 640, 158, `19px ${FONT_BODY}`, PALETTE.muted, 0.9);
+    paintText('Lullock', 640, 88, `64px ${FONT_TITLE}`, PALETTE.text, 0.95);
+    paintText('a slow puzzle for switching off', 640, 132, `19px ${FONT_BODY}`, PALETTE.muted, 0.9);
     paintText('drag the dial · or press ← → · then press space to begin', 640, 640, `16px ${FONT_BODY}`, PALETTE.faint, 0.9);
     paintText('eight moons, one breath — no score, no timer, nothing to win', 640, 666, `15px ${FONT_BODY}`, PALETTE.faint, 0.8);
     void state;
@@ -197,18 +197,19 @@ export function createRenderer(canvas) {
     const cycle = BREATH.in + BREATH.holdIn + BREATH.out + BREATH.holdOut;
     void cycle;
     // The ring breathes: out on the inhale, back on the exhale, resting between.
+    // It never grows past the text below it.
     let radius = 84;
     let label = 'breathe in';
     if (breath.stage === 'in') {
       const ease = 1 - Math.pow(1 - breath.through, 2);
-      radius = 84 + 66 * ease;
+      radius = 84 + 56 * ease;
       label = 'breathe in';
     } else if (breath.stage === 'holdIn') {
-      radius = 150;
+      radius = 140;
       label = 'hold';
     } else if (breath.stage === 'out') {
       const ease = breath.through * breath.through;
-      radius = 150 - 66 * ease;
+      radius = 140 - 56 * ease;
       label = 'breathe out';
     } else {
       radius = 84;
@@ -229,8 +230,8 @@ export function createRenderer(canvas) {
     ctx.stroke();
     ctx.globalAlpha = 1;
     paintText(label, 640, 360, `34px ${FONT_TITLE}`, PALETTE.text, 0.95);
-    paintText(`breath ${breath.index + 1} of ${BREATH.count}`, 640, 500, `16px ${FONT_BODY}`, PALETTE.muted, 0.85);
-    paintText('let the day go', 640, 528, `15px ${FONT_BODY}`, PALETTE.faint, 0.7);
+    paintText(`breath ${breath.index + 1} of ${BREATH.count}`, 640, 524, `16px ${FONT_BODY}`, PALETTE.muted, 0.85);
+    paintText('let the day go', 640, 552, `15px ${FONT_BODY}`, PALETTE.faint, 0.7);
     void dim;
   }
 
@@ -273,7 +274,7 @@ export function createRenderer(canvas) {
       }
       // The dimming settles over everything last, smooth and even.
       if (dim > 0.01 && screen !== SCREEN_BREATH && screen !== SCREEN_DONE) {
-        ctx.fillStyle = `rgba(4, 6, 14, ${dim * 0.55})`;
+        ctx.fillStyle = `rgba(4, 6, 14, ${dim * 0.7})`;
         ctx.fillRect(0, 0, FIELD.width, FIELD.height);
       }
       paintSound(muted);

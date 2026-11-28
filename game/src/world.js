@@ -3,16 +3,13 @@
 // onto the star at the top, and each settled notch dims the room and quiets the
 // hum a little more. After the eighth notch the session closes on a breathing cue.
 import {
-  BREATH, DIAL, DIM_DEPTH, EASE, FIREFLIES, MAX_TURN, NOTCHES, SETTLE_REST,
-  SNAP_ANGLE, SNAP_SPEED, STARS,
+  BREATH, CATCH_ANGLE, DIAL, DIM_DEPTH, EASE, FIREFLIES, MAX_TURN, NOTCHES,
+  SETTLE_REST, SNAP_ANGLE, SNAP_SPEED, STARS, TOP_ANGLE,
 } from './config.js';
 
 export const EVENT_SETTLE = 1;
 export const EVENT_BREATH = 2;
 export const EVENT_DONE = 4;
-
-/** The top of the dial, where the fixed star marker sits. */
-export const TOP_ANGLE = -Math.PI / 2;
 
 const NOTCH_STEP = (Math.PI * 2) / NOTCHES;
 
@@ -49,9 +46,13 @@ export function createWorld(random) {
     });
   }
 
+  // The dial starts half a notch off the top star, so the first moon is a short
+  // turn away and nothing settles before the player touches it.
+  const START_ANGLE = Math.PI / NOTCHES;
+
   const state = {
-    angle: 0,
-    target: 0,
+    angle: START_ANGLE,
+    target: START_ANGLE,
     velocity: 0,
     settled: new Array(NOTCHES).fill(false),
     settledCount: 0,
@@ -93,8 +94,8 @@ export function createWorld(random) {
 
     /** A fresh session: the dial back at the start, no notch settled, the room lit. */
     reset() {
-      state.angle = 0;
-      state.target = 0;
+      state.angle = START_ANGLE;
+      state.target = START_ANGLE;
       state.velocity = 0;
       state.settled.fill(false);
       state.settledCount = 0;
@@ -170,7 +171,13 @@ export function createWorld(random) {
       }
       if (state.phase !== 'play') return events;
 
-      if (drag !== null && drag !== undefined) state.target = drag;
+      // The magnetic catch: when an unsettled notch nears the top star, the dial
+      // is drawn to it and the hand's turning is set aside until it settles, so a
+      // held key cannot spin the dial past a notch without settling it.
+      const approaching = nextNotch();
+      if (state.rest <= 0 && approaching !== null && approaching.distance < CATCH_ANGLE) {
+        state.target = state.angle + wrapAngle(TOP_ANGLE - notchAngle(approaching.index));
+      } else if (drag !== null && drag !== undefined) state.target = drag;
       else if (turn !== 0) state.target += turn * MAX_TURN * dt;
 
       // The dial follows the hand like turning through honey: it speeds up gently

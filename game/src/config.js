@@ -7,6 +7,9 @@
 /** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
 export const STEP = 1 / 60;
 
+/** The playfield is a fixed 1280x720 logical area; the renderer scales it to the window. */
+export const FIELD = { width: 1280, height: 720 };
+
 /** The dial: eight notches, one for each moon phase from new to full and back. */
 export const NOTCHES = 8;
 
@@ -19,14 +22,17 @@ export const EASE = 1.6;
 /** Within this angle of the top marker, a slow dial settles into its notch. */
 export const SNAP_ANGLE = 0.16;
 
+/** Within this wider angle, the dial is drawn toward the top star and the hand's turning is set aside until it settles. */
+export const CATCH_ANGLE = 0.3;
+
 /** The dial only settles when it is turning slower than this (radians per second). */
 export const SNAP_SPEED = 0.06;
 
 /** Seconds the dial rests after a settle before the next notch can settle. */
 export const SETTLE_REST = 0.9;
 
-/** How much of the light is gone by the last notch (1 = pitch black; 0.72 leaves a glow). */
-export const DIM_DEPTH = 0.72;
+/** How much of the light is gone by the last notch (1 = pitch black; 0.78 leaves a glow). */
+export const DIM_DEPTH = 0.78;
 
 /** How much of the sound is gone by the last notch. */
 export const QUIET_DEPTH = 0.78;
@@ -35,7 +41,10 @@ export const QUIET_DEPTH = 0.78;
 export const BREATH = { in: 4, holdIn: 1, out: 5, holdOut: 1, count: 3 };
 
 /** The dial's centre and size on the 1280x720 field. */
-export const DIAL = { x: 640, y: 372, outer: 218, inner: 148, hub: 46 };
+export const DIAL = { x: 640, y: 390, outer: 200, inner: 136, hub: 42 };
+
+/** The top of the dial, where the fixed star marker sits. */
+export const TOP_ANGLE = -Math.PI / 2;
 
 export const PALETTE = {
   skyTop: '#1b2242',

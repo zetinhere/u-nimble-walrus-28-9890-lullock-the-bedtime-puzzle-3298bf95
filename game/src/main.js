@@ -30,6 +30,9 @@ const world = createWorld(createRandom(seed));
 const renderer = createRenderer(canvas);
 const audio = createAudio();
 
+// A small handle for smoke tests and debugging: the session's live state.
+window.__lullock = { world };
+
 function runShot(name) {
   const scene = stageShot(name, world);
   let painted = 0;
